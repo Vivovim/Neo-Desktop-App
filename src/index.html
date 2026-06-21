@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://neo.ctopher.me; font-src 'self' data:; connect-src 'self' https://neo.ctopher.me; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://neo.ctopher.me"
+    />
+    <title>Neo Desktop</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viz-canvas"></canvas>
+
+      <header id="hud">
+        <div class="hud-group">
+          <span class="hud-label">system</span>
+          <span class="hud-value" id="system-label">neo desktop</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">target</span>
+          <span class="hud-value">neo.ctopher.me</span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-label">state</span>
+          <span class="hud-value" id="load-state">initializing</span>
+        </div>
+      </header>
+
+      <div id="url-ribbon">
+        <span class="ribbon-led" aria-hidden="true"></span>
+        <span id="url-text">https://neo.ctopher.me</span>
+      </div>
+
+      <main id="stage">
+        <section
+          id="browser-shell"
+          aria-label="Neo website browser window"
+        >
+          <webview
+            id="site-view"
+            src="https://neo.ctopher.me"
+            partition="persist:neo"
+            autosize="off"
+          ></webview>
+          <div id="browser-mask">
+            <span class="mask-label">establishing link</span>
+            <strong class="mask-title">neo.ctopher.me</strong>
+            <span class="mask-meta">1814 x 2028 browser surface</span>
+          </div>
+        </section>
+      </main>
+
+      <aside
+        id="control-panel"
+        aria-label="Visualizer settings"
+      >
+        <div class="panel-heading">
+          <span class="panel-kicker">visual controls</span>
+          <span class="panel-title">green box matrix</span>
+        </div>
+
+        <div class="control-grid">
+          <button
+            id="pulse-button"
+            class="control-box action-box"
+            type="button"
+          >
+            <span class="control-label">pulse</span>
+            <span class="control-value">trigger field wave</span>
+          </button>
+
+          <button
+            id="grid-button"
+            class="control-box action-box"
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="control-label">grid</span>
+            <span
+              class="control-value"
+              id="grid-state"
+            >
+              off
+            </span>
+          </button>
+
+          <button
+            id="clear-button"
+            class="control-box action-box"
+            type="button"
+          >
+            <span class="control-label">clear</span>
+            <span class="control-value">reset visual field</span>
+          </button>
+
+          <button
+            id="reload-button"
+            class="control-box action-box"
+            type="button"
+          >
+            <span class="control-label">reload</span>
+            <span class="control-value">refresh webview</span>
+          </button>
+
+          <button
+            id="home-button"
+            class="control-box action-box"
+            type="button"
+          >
+            <span class="control-label">home</span>
+            <span class="control-value">return to neo</span>
+          </button>
+
+          <a
+            id="external-link"
+            class="control-box action-box external-box"
+            href="https://neo.ctopher.me"
+          >
+            <span class="control-label">external</span>
+            <span class="control-value">open in browser</span>
+          </a>
+
+          <label
+            class="control-box slider-box"
+            for="speed-slider"
+          >
+            <span class="control-label">speed</span>
+            <span
+              class="control-value numeric-value"
+              id="speed-value"
+            >
+              1.0x
+            </span>
+            <input
+              id="speed-slider"
+              type="range"
+              min="0.2"
+              max="6"
+              step="0.1"
+              value="1"
+            />
+          </label>
+
+          <label
+            class="control-box slider-box"
+            for="density-slider"
+          >
+            <span class="control-label">density</span>
+            <span
+              class="control-value numeric-value"
+              id="density-value"
+            >
+              36
+            </span>
+            <input
+              id="density-slider"
+              type="range"
+              min="6"
+              max="140"
+              step="1"
+              value="36"
+            />
+          </label>
+        </div>
+
+        <div id="status-boxes">
+          <div class="status-box">
+            <span class="status-label">viewport</span>
+            <strong class="status-value">1814 x 2028</strong>
+          </div>
+          <div class="status-box">
+            <span class="status-label">scale</span>
+            <strong
+              class="status-value"
+              id="scale-value"
+            >
+              100%
+            </strong>
+          </div>
+          <div class="status-box">
+            <span class="status-label">boxes</span>
+            <strong
+              class="status-value"
+              id="box-count"
+            >
+              36
+            </strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="./visual-engine.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
